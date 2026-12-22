@@ -25,12 +25,19 @@ const connectDB = async () => {
   }
 
   if (!process.env.MONGO_URI) {
-    throw new Error("MONGO_URI is missing");
+    throw new Error("MONGO_URI is missing from environment variables");
+  }
+
+  if (!process.env.MONGO_URI.startsWith("mongodb://") &&
+      !process.env.MONGO_URI.startsWith("mongodb+srv://")) {
+    throw new Error("MONGO_URI has an invalid connection string format");
   }
 
   if (!connectionPromise) {
     connectionPromise = mongoose
-      .connect(process.env.MONGO_URI)
+      .connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 10000
+      })
       .catch((error) => {
         connectionPromise = null;
         throw error;
@@ -42,17 +49,18 @@ const connectDB = async () => {
   console.log("MongoDB Atlas Connected Successfully!");
 };
 
-// Connect to MongoDB before processing API requests
+// Connect to MongoDB before processing requests
 app.use(async (req, res, next) => {
   try {
     await connectDB();
     next();
   } catch (error) {
-    console.error("MongoDB Connection Error:", error.message);
+    console.error("MongoDB Connection Error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Database connection failed"
+      message: "Database connection failed",
+      error: error.message
     });
   }
 });
@@ -91,11 +99,18 @@ app.use((req, res) => {
 // Export Express app for Vercel
 module.exports = app;
 
-// Start local server when running on your computer
+// Start local server
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Server startup failed:", error);
+      process.exit(1);
+    });
 }
