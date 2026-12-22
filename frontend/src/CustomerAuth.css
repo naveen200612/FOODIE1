@@ -1,0 +1,146 @@
+
+.customer-auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: #111827;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.customer-auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.auth-logo {
+  display: block;
+  text-align: center;
+  color: #ff9f43;
+  font-size: 27px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 25px;
+}
+
+.customer-auth-card h1 {
+  color: #ffffff;
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  color: #d1d5db;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.customer-auth-card label {
+  display: block;
+  color: #f9fafb;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.customer-auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #4b5563;
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.customer-auth-card input::placeholder {
+  color: #9ca3af;
+}
+
+.customer-auth-card input:focus {
+  border-color: #ff9f43;
+}
+
+.auth-submit-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: #ff9f43;
+  color: #111827;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-submit-button:hover {
+  background: #ffb15f;
+}
+
+.auth-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  text-align: center;
+  color: #e5e7eb;
+  margin-top: 22px;
+}
+
+.auth-switch button {
+  margin-left: 6px;
+  border: none;
+  background: transparent;
+  color: #ffae57;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.auth-error,
+.auth-success {
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.auth-error {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.auth-success {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  color: #d1d5db;
+  text-decoration: none;
+  margin-top: 25px;
+}
+
+.back-home:hover {
+  color: #ffae57;
+}
+
+@media (max-width: 480px) {
+  .customer-auth-card {
+    padding: 25px 20px;
+  }
+}

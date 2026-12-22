@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie - Test Order Tracking</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101114;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #1c1e24;
+      width: 100%;
+      max-width: 480px;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #343640;
+    }
+
+    h1 {
+      color: #ff914d;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #cccccc;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #ffffff;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #444650;
+      border-radius: 8px;
+      background: #101114;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ff914d;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #ff914d;
+      color: #171717;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      color: #ffb0a0;
+      line-height: 1.5;
+    }
+
+    .result {
+      margin-top: 22px;
+      padding: 18px;
+      background: #292c34;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result h2 {
+      color: #ff914d;
+      margin-bottom: 15px;
+    }
+
+    .result p {
+      margin: 10px 0;
+      color: #eeeeee;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      color: #65e6a1 !important;
+      font-weight: bold;
+    }
+
+    .item {
+      padding: 10px 0;
+      border-bottom: 1px solid #444650;
+    }
+
+    .total {
+      color: #ff914d !important;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Foodie 🍔</h1>
+
+    <p class="subtitle">Test Your Order Tracking</p>
+
+    <form id="trackingForm">
+
+      <label for="orderId">Order ID</label>
+      <input
+        type="text"
+        id="orderId"
+        placeholder="Enter your Order ID"
+        required
+      >
+
+      <label for="phone">Registered Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="Enter your 10-digit phone number"
+        maxlength="10"
+        pattern="[0-9]{10}"
+        required
+      >
+
+      <button type="submit" id="trackButton">
+        Track My Order
+      </button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="result" id="result">
+
+      <h2>Order Details</h2>
+
+      <p><strong>Order ID:</strong> <span id="displayOrderId"></span></p>
+      <p><strong>Customer:</strong> <span id="customerName"></span></p>
+      <p class="status">Status: <span id="orderStatus"></span></p>
+      <p><strong>Payment:</strong> <span id="paymentMethod"></span></p>
+      <p><strong>Payment Status:</strong> <span id="paymentStatus"></span></p>
+
+      <h3 style="margin-top: 20px; color: #ff914d;">Food Items</h3>
+
+      <div id="itemsList"></div>
+
+      <p>Subtotal: ₹<span id="subtotal"></span></p>
+      <p>Delivery Fee: ₹<span id="deliveryFee"></span></p>
+      <p class="total">Total: ₹<span id="totalAmount"></span></p>
+
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("trackingForm");
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+    const button = document.getElementById("trackButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      result.style.display = "none";
+      message.textContent = "Checking your order...";
+      button.disabled = true;
+
+      const orderId = document.getElementById("orderId").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/orders/track",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              orderId,
+              phone
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Unable to find order");
+        }
+
+        const order = data.order;
+
+        document.getElementById("displayOrderId").textContent = order.orderId;
+        document.getElementById("customerName").textContent = order.customerName;
+        document.getElementById("orderStatus").textContent = order.orderStatus;
+        document.getElementById("paymentMethod").textContent = order.paymentMethod;
+        document.getElementById("paymentStatus").textContent = order.paymentStatus;
+
+        document.getElementById("subtotal").textContent = order.subtotal;
+        document.getElementById("deliveryFee").textContent = order.deliveryFee;
+        document.getElementById("totalAmount").textContent = order.totalAmount;
+
+        const itemsList = document.getElementById("itemsList");
+        itemsList.replaceChildren();
+
+        order.items.forEach(function(item) {
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "item";
+
+          const itemName = document.createElement("p");
+          itemName.textContent = item.name;
+
+          const itemDetails = document.createElement("p");
+          itemDetails.textContent =
+            "Quantity: " + item.quantity +
+            " | Price: ₹" + item.price;
+
+          itemDiv.append(itemName, itemDetails);
+          itemsList.appendChild(itemDiv);
+        });
+
+        message.textContent = "Order found successfully!";
+        message.style.color = "#65e6a1";
+        result.style.display = "block";
+
+      } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "#ff8b8b";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-food-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #101010;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.admin-food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.admin-food-header h1 {
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.admin-food-header p {
+  color: #bbbbbb;
+  margin: 0;
+}
+
+.admin-food-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-food-page button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.admin-food-primary {
+  background: #ff7139;
+  color: #ffffff;
+}
+
+.admin-food-secondary {
+  background: #292929;
+  color: #ffffff;
+}
+
+.admin-food-form {
+  background: #1b1b1b;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.admin-food-form h2 {
+  color: #ffffff;
+  margin-top: 0;
+}
+
+.admin-food-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-food-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-food-field label {
+  color: #eeeeee;
+  font-size: 14px;
+}
+
+.admin-food-field input,
+.admin-food-field textarea,
+.admin-food-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #444444;
+  border-radius: 7px;
+  background: #252525;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.admin-food-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.admin-food-field input:focus,
+.admin-food-field textarea:focus,
+.admin-food-field select:focus {
+  outline: 2px solid #ff7139;
+}
+
+.admin-food-form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.admin-food-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-food-card {
+  background: #1b1b1b;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #292929;
+}
+
+.admin-food-card-content {
+  padding: 18px;
+}
+
+.admin-food-card h3 {
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.admin-food-card p {
+  color: #bbbbbb;
+  line-height: 1.5;
+}
+
+.admin-food-price {
+  color: #ff895d !important;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.admin-food-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.admin-food-card-buttons button {
+  flex: 1;
+  min-width: 75px;
+}
+
+.admin-food-edit {
+  background: #285b9e;
+  color: white;
+}
+
+.admin-food-delete {
+  background: #b83232;
+  color: white;
+}
+
+.admin-food-status {
+  color: #80dc91;
+  font-size: 13px;
+}
+
+.admin-food-message {
+  color: #ff895d;
+  margin: 15px 0;
+}
+
+@media (max-width: 900px) {
+  .admin-food-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-food-page {
+    padding: 18px;
+  }
+
+  .admin-food-list,
+  .admin-food-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-food-header {
+    align-items: flex-start;
+  }
+}
